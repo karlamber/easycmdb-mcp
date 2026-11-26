@@ -1,0 +1,53 @@
+{
+	"name": "easycmdb-mcp",
+	"version": "0.1.0",
+	"private": true,
+	"description": "MCP server that lets AI agents query and update the easyCMDB inventory through its HTTP API.",
+	"type": "module",
+	"bin": {
+		"easycmdb-mcp": "dist/index.js"
+	},
+	"engines": {
+		"node": ">=24"
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"start": "node dist/index.js",
+		"typecheck": "tsc --noEmit",
+		"lint": "eslint . --fix --ignore-pattern dist/",
+		"prettier": "prettier --check .",
+		"prettier:fix": "prettier --write .",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"api-types": "node scripts/generate-api-types.mjs",
+		"api-types:check": "node scripts/generate-api-types.mjs --check",
+		"inspect": "npm run build && npx @modelcontextprotocol/inspector node dist/index.js",
+		"prepare": "node --input-type=commonjs -e \"if (require('fs').existsSync('node_modules/husky')) require('child_process').execSync('husky', {stdio:'inherit'})\""
+	},
+	"lint-staged": {
+		"**/*.ts": [
+			"prettier --write",
+			"eslint --fix"
+		],
+		"**/*.{js,mjs,cjs,json,md}": [
+			"prettier --write"
+		]
+	},
+	"dependencies": {
+		"@modelcontextprotocol/sdk": "^1.32.2",
+		"zod": "^4.6.7"
+	},
+	"devDependencies": {
+		"@eslint/js": "^9.39.5",
+		"@types/node": "^26.6.11",
+		"eslint": "^10.15.0",
+		"globals": "^17.14.0",
+		"husky": "^9.1.7",
+		"lint-staged": "^17.6.2",
+		"openapi-typescript": "^7.13.0",
+		"prettier": "^3.10.1",
+		"typescript": "^5.9.3",
+		"typescript-eslint": "^8.74.0",
+		"vitest": "^5.1.2"
+	}
+}

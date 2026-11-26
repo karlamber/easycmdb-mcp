@@ -1,0 +1,5 @@
+npm run typecheck
+npm run prettier
+npx eslint . --ignore-pattern dist/
+npm run api-types:check
+npm test
