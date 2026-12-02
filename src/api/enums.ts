@@ -28,6 +28,7 @@ export const COMPLIANCE_TAGS = exhaustive<ComplianceTag>()([
 	'CMMC',
 	'CCPA',
 	'SOC2',
+	'PCI_DSS',
 	'GDPR',
 ]);
 

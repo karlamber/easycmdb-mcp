@@ -346,6 +346,7 @@ export interface components {
 			| 'CMMC'
 			| 'CCPA'
 			| 'SOC2'
+			| 'PCI_DSS'
 			| 'GDPR';
 		/** @description A software application tracked by the CMDB. */
 		Application: {
@@ -402,6 +403,7 @@ export interface components {
 						| 'CMMC'
 						| 'CCPA'
 						| 'SOC2'
+						| 'PCI_DSS'
 						| 'GDPR'
 				  )[]
 				| null;
@@ -430,6 +432,7 @@ export interface components {
 						| 'CMMC'
 						| 'CCPA'
 						| 'SOC2'
+						| 'PCI_DSS'
 						| 'GDPR'
 				  )[]
 				| null;
