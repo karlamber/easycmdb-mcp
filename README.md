@@ -33,6 +33,8 @@ The server also exposes two **resources**: a data-model guide (`easycmdb://guide
 
 ## Setup
 
+To run it against a local database, API, and web app, [Running easyCMDB on your own machine](https://github.com/karlamber/easycmdb-api/blob/main/docs/local-poc.md) walks through the whole stack.
+
 Node 24 (`.nvmrc`).
 
 ```bash
