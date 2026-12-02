@@ -1359,6 +1359,7 @@
 					"CMMC",
 					"CCPA",
 					"SOC2",
+					"PCI_DSS",
 					"GDPR"
 				],
 				"description": "Compliance or regulatory framework tag."
@@ -1515,6 +1516,7 @@
 										"CMMC",
 										"CCPA",
 										"SOC2",
+										"PCI_DSS",
 										"GDPR"
 									]
 								}
@@ -1592,6 +1594,7 @@
 										"CMMC",
 										"CCPA",
 										"SOC2",
+										"PCI_DSS",
 										"GDPR"
 									]
 								}

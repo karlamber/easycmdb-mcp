@@ -8,7 +8,7 @@ import {
 	searchApplicationsTool,
 	whoamiTool,
 } from '../read-tools.js';
-import { createFakeApi } from './fake-easycmdb-api.js';
+import { createFakeApi, sampleData } from './fake-easycmdb-api.js';
 
 function textOf(result: CallToolResult): string {
 	const [block] = result.content;
@@ -52,6 +52,29 @@ describe('read tools', () => {
 		expect(jsonOf(result)).toMatchObject({
 			total: 1,
 			applications: [{ app_alias: 'billing' }],
+		});
+	});
+
+	it('given an application tagged PCI_DSS, when searching by that tag, then only it comes back', async () => {
+		// Arrange
+		const data = sampleData();
+		data.applications = data.applications.map((app) =>
+			app.app_alias === 'portal'
+				? { ...app, compliance: ['PCI_DSS'] }
+				: app,
+		);
+		const apiMock = createFakeApi(data);
+
+		// Act
+		const result = await searchApplicationsTool.call(
+			{ compliance_tag: 'PCI_DSS' },
+			apiMock,
+		);
+
+		// Assert
+		expect(jsonOf(result)).toMatchObject({
+			total: 1,
+			applications: [{ app_alias: 'portal', compliance: ['PCI_DSS'] }],
 		});
 	});
 
