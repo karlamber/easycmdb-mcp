@@ -1,6 +1,6 @@
 ---
 paths:
-  - 'src/**/__tests__/**'
+    - 'src/**/__tests__/**'
 ---
 
 # Test conventions (from `.cursor/rules/`)
